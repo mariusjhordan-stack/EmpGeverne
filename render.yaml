@@ -29,5 +29,7 @@ services:
         value: "cronosgeverne"
       - key: FRONTEND_URL
         value: "https://cronosgeverne.web.app"
+      - key: MEDIA_URL
+        value: "https://cronosgeverne.web.app/media/"
       - key: PYTHON_VERSION
         value: "3.12.3"
