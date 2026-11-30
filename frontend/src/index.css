@@ -363,6 +363,16 @@ input[aria-invalid="true"] { border-color: var(--danger) !important; }
 .header-actions { justify-self: end; display: flex; align-items: center; gap: 4px; }
 .header-clock { display: none; align-items: center; gap: 8px; margin-right: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; color: var(--mute); white-space: nowrap; }
 @media (min-width: 1280px) { .header-clock { display: inline-flex; } }
+.currency-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.currency-switch button { min-width: 34px; height: 28px; padding: 0 9px; border: 0; border-radius: 999px; background: transparent; color: var(--mute); font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; cursor: pointer; transition: background .25s, color .25s; }
+.currency-switch button:hover { color: var(--fg); }
+.currency-switch button[aria-checked="true"] { background: var(--fg); color: var(--ink-2); }
+.currency-switch button:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.header-currency { margin-right: 8px; }
+@media (max-width: 640px) { .header-currency { display: none; } }
+.mobile-currency { margin-top: 28px; align-self: flex-start; border-color: rgba(242,239,232,.18); }
+.mobile-currency button { min-width: 52px; height: 36px; font-size: 13px; color: rgba(242,239,232,.6); }
+.mobile-currency button[aria-checked="true"] { background: #d6b779; color: #0c0c0e; }
 .header-icon { position: relative; width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: var(--radius-sm); color: var(--fg); background: transparent; border: 0; transition: background-color .25s; }
 .header-icon:hover { background: rgba(17,17,17,.06); }
 .header-icon .count { position: absolute; top: 3px; right: 1px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 2px; background: var(--champagne); color: #fff; font-family: var(--font-mono); font-size: 10px; display: grid; place-items: center; }

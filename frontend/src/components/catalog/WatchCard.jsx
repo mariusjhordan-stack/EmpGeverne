@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock } from 'lucide-react';
-
-export const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(p);
+import { useCurrency } from '../../context/CurrencyContext';
 
 const isRender = (url) => /\/3d\//.test(url ?? '');
 
@@ -25,6 +24,7 @@ function untilt(e) {
 
 /** Lámina del reloj: render 3D de frente y, al pasar el mouse, el detalle. */
 export default function WatchCard({ watch, index }) {
+  const { format } = useCurrency();
   const primary = watch.primary_image;
   const alt = isRender(primary) ? watch.secondary_image : null;
   return (
@@ -45,7 +45,7 @@ export default function WatchCard({ watch, index }) {
           <p className="product-card__brand">{watch.brand_name}{watch.reference ? <span className="opacity-60"> · {watch.reference}</span> : null}</p>
           <h3 className="product-card__name line-clamp-2">{watch.name}</h3>
         </div>
-        <span className="price shrink-0 pt-5">{formatPrice(watch.price)}</span>
+        <span className="price shrink-0 pt-5">{format(watch.price, 0)}</span>
       </div>
     </Link>
   );

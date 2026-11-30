@@ -6,13 +6,14 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { PageHero } from '../../components/common/SectionHeader';
 import Reveal from '../../components/common/Reveal';
 import Button from '../../components/common/Button';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const statusVariant = { pending: 'warn', paid: 'info', preparing: 'accent', shipped: 'info', delivered: 'success', cancelled: 'danger' };
 
 export default function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
-  const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD' }).format(p);
+  const { format: formatPrice } = useCurrency();
   useEffect(() => {
     api.get('/orders/').then(({ data }) => setOrders(data.results || data)).catch(() => {}).finally(() => setLoading(false));
   }, []);

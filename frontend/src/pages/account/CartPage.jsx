@@ -5,10 +5,11 @@ import LoadingSpinner from '../../components/common/LoadingSpinner';
 import { PageHero } from '../../components/common/SectionHeader';
 import Reveal from '../../components/common/Reveal';
 import Button from '../../components/common/Button';
+import { useCurrency } from '../../context/CurrencyContext';
 
 export default function CartPage() {
   const { cart, loading, updateQuantity, removeItem, clearCart } = useCart();
-  const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD' }).format(p);
+  const { format: formatPrice } = useCurrency();
   if (loading) return <LoadingSpinner text="Cargando carrito..." />;
   const items = cart?.items || [];
 

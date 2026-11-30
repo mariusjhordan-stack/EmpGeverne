@@ -7,6 +7,7 @@ import { PageHero } from '../../components/common/SectionHeader';
 import Reveal from '../../components/common/Reveal';
 import OrderPieces from '../../components/checkout/OrderPieces';
 import ReceiptNotice from '../../components/checkout/ReceiptNotice';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const statusVariant = { pending: 'warn', paid: 'info', preparing: 'accent', shipped: 'info', delivered: 'success', cancelled: 'danger' };
 const stages = [{ key: 'pending', label: 'Pedido recibido' }, { key: 'paid', label: 'Pago registrado' }, { key: 'preparing', label: 'En preparación' }, { key: 'shipped', label: 'En camino' }, { key: 'delivered', label: 'Entregado' }];
@@ -15,7 +16,7 @@ export default function OrderDetailPage() {
   const { orderNumber } = useParams();
   const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
-  const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD' }).format(p);
+  const { format: formatPrice } = useCurrency();
   useEffect(() => {
     api.get(`/orders/${orderNumber}/`).then(({ data }) => setOrder(data)).catch(() => {}).finally(() => setLoading(false));
   }, [orderNumber]);

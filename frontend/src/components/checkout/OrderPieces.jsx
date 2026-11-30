@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Package } from 'lucide-react';
 import Reveal from '../common/Reveal';
-
-const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD' }).format(p);
+import { useCurrency } from '../../context/CurrencyContext';
 
 /** Piezas de un pedido con su foto (la del catálogo), marca, referencia, cantidad e importe. */
 export default function OrderPieces({ items = [], compact = false }) {
+  const { format: formatPrice } = useCurrency();
   const well = compact ? 'h-16 w-16' : 'h-20 w-20';
   return (
     <div>

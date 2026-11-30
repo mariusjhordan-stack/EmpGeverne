@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUp, ArrowUpRight, RotateCcw, X } from 'lucide-react';
 import { askAdvisor } from '../../services/advisor';
 import { MiniDial } from '../common/GenevaClock';
 import { VITRINA } from '../../services/mode';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const CURRENCIES = [
   { code: 'PEN', label: 'S/' },
@@ -22,14 +23,13 @@ const PLACEHOLDER = { PEN: 'Ej.: tengo S/ 15,000 y busco un cronógrafo', USD: '
 export default function Concierge() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const [currency, setCurrency] = useState(() => { try { return localStorage.getItem('cg-currency') || 'PEN'; } catch { return 'PEN'; } });
+  const { currency, setCurrency } = useCurrency(); // la misma moneda que el selector del encabezado
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const bodyRef = useRef(null);
   const inputRef = useRef(null);
 
-  useEffect(() => { try { localStorage.setItem('cg-currency', currency); } catch { /* sin almacenamiento */ } }, [currency]);
   useEffect(() => { bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' }); }, [messages, busy, open]);
   useEffect(() => {
     if (!open) return undefined;

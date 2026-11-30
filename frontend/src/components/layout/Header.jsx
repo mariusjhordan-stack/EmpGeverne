@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Heart, UserRound, Menu, X, LogOut, Package, Settings, ArrowUpRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import GenevaClock, { MiniDial } from '../common/GenevaClock';
+import CurrencySwitch from '../common/CurrencySwitch';
 import { useCart } from '../../context/CartContext';
 
 const navLinks = [
@@ -94,6 +95,7 @@ export default function Header() {
 
         <div className="header-actions">
           <GenevaClock className="header-clock" />
+          <CurrencySwitch className="header-currency" />
           {isAuthenticated && (
             <Link to="/favoritos" className="header-icon" aria-label="Favoritos" title="Favoritos"><Heart size={18} strokeWidth={1.5} /></Link>
           )}
@@ -139,6 +141,7 @@ export default function Header() {
             </NavLink>
           ))}
           {!isAuthenticated && <Link to="/login" className="btn btn-lg" style={{ '--i': navLinks.length }}>Acceder a mi cuenta <ArrowUpRight size={16} /></Link>}
+          <CurrencySwitch className="mobile-currency" />
           <p className="mobile-nav-foot">Av. Javier Prado Este 4200 · Lima<br />Lun — Sáb · 10:00 — 20:00</p>
         </nav>,
         document.body,

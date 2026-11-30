@@ -11,6 +11,7 @@ import Reveal, { RevealLines } from '../../components/common/Reveal';
 import SectionHeader from '../../components/common/SectionHeader';
 import Button from '../../components/common/Button';
 import { toTryOnProduct } from '../../tryon/product';
+import { useCurrency } from '../../context/CurrencyContext';
 
 const Viewer3D = lazy(() => import('../../components/three/Viewer3D'));
 const TryOn = lazy(() => import('../../tryon/TryOn'));
@@ -27,6 +28,7 @@ function waterLabel(value) {
 }
 
 export default function WatchDetailPage() {
+  const { format } = useCurrency();
   const { slug } = useParams();
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
@@ -85,7 +87,7 @@ export default function WatchDetailPage() {
   if (loading) return <LoadingSpinner text="Cargando la pieza..." />;
   if (!watch) return null;
 
-  const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(p);
+  const formatPrice = (p) => format(p, 0);
   const images = watch.images || [];
   const currentImage = images[selectedImage];
   const rendered = images.some((img) => isRender(img.image));

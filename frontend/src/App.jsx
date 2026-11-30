@@ -32,10 +32,12 @@ import AdminBrandsPage from './pages/admin/AdminBrandsPage';
 import AdminCollectionsPage from './pages/admin/AdminCollectionsPage';
 import AdminOrdersPage from './pages/admin/AdminOrdersPage';
 import AdminCustomersPage from './pages/admin/AdminCustomersPage';
+import { CurrencyProvider } from './context/CurrencyContext';
 
 export default function App() {
   return (
     <BrowserRouter>
+      <CurrencyProvider>
       <AuthProvider>
         <CartProvider>
           <Toaster position="top-right" toastOptions={{ duration: 3000, style: { background: 'rgba(23,21,15,.92)', backdropFilter: 'blur(14px)', color: '#f6f2eb', border: '1px solid rgba(236,235,231,.12)', borderRadius: '999px', padding: '10px 18px', fontSize: '13.5px', fontFamily: 'Geist, system-ui, sans-serif' }, iconTheme: { primary: '#dcc79f', secondary: '#17150f' } }} />
@@ -73,6 +75,7 @@ export default function App() {
           </Routes>
         </CartProvider>
       </AuthProvider>
+      </CurrencyProvider>
     </BrowserRouter>
   );
 }

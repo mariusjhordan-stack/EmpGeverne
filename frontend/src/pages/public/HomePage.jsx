@@ -6,10 +6,11 @@ import WatchStory from '../../components/home/WatchStory';
 import Manifesto from '../../components/home/Manifesto';
 import CollectionsRail from '../../components/home/CollectionsRail';
 import BrandIndex from '../../components/home/BrandIndex';
-import WatchCard, { formatPrice } from '../../components/catalog/WatchCard';
+import WatchCard from '../../components/catalog/WatchCard';
 import { WatchCardSkeleton } from '../../components/common/Skeleton';
 import Reveal, { RevealLines } from '../../components/common/Reveal';
 import { toTryOnProduct } from '../../tryon/product';
+import { useCurrency } from '../../context/CurrencyContext';
 
 // Three.js y la prueba virtual se cargan solo cuando hacen falta.
 const Viewer3D = lazy(() => import('../../components/three/Viewer3D'));
@@ -53,6 +54,7 @@ const services = [
 ];
 
 export default function HomePage() {
+  const { format } = useCurrency();
   const [featured, setFeatured] = useState([]);
   const [brands, setBrands] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -147,7 +149,7 @@ export default function HomePage() {
                       <p className="product-card__brand">{piece.brand_name}</p>
                       <p className="display-sm mt-1">{piece.name}</p>
                     </div>
-                    <span className="price price--lg">{formatPrice(piece.price)}</span>
+                    <span className="price price--lg">{format(piece.price, 0)}</span>
                   </div>
                   <div className="flex flex-wrap gap-3">
                     <button type="button" className="btn btn-accent" onClick={() => setTryOn(true)}><Camera size={16} /> Pruébalo en tu muñeca</button>

@@ -13,6 +13,7 @@ import Button from '../../components/common/Button';
 import OrderPieces from '../../components/checkout/OrderPieces';
 import ReceiptNotice from '../../components/checkout/ReceiptNotice';
 import { VITRINA } from '../../services/mode';
+import { formatMoney, useCurrency } from '../../context/CurrencyContext';
 
 const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
   ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
@@ -30,7 +31,7 @@ export default function CheckoutPage() {
   const [order, setOrder] = useState(null);
   const [clientSecret, setClientSecret] = useState('');
 
-  const formatPrice = (p) => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'USD' }).format(p);
+  const { format: formatPrice, currency } = useCurrency();
 
   useEffect(() => {
     api.get('/auth/addresses/').then(({ data }) => {
@@ -240,6 +241,7 @@ export default function CheckoutPage() {
               <div className="spec-row"><dt>Envío</dt><dd className="text-accent">Gratis</dd></div>
               <div className="spec-row"><dt>Total</dt><dd className="price price--lg">{formatPrice(total)}</dd></div>
             </dl>
+            {currency !== 'USD' && <p className="body-sm text-mute mt-4">El cobro se hace en dólares: {formatMoney(total, 'USD')}. El monto en {currency === 'PEN' ? 'soles' : 'euros'} es referencial.</p>}
           </Reveal>
         </div>
       </div>
