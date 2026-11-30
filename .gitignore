@@ -71,3 +71,4 @@ frontend/tools/blender/preview_story/
 
 # Firebase (caché del deploy)
 .firebase/
+venv.old/

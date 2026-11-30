@@ -1,0 +1,33 @@
+databases:
+  - name: cronos-db
+    plan: free
+    databaseName: cronos_geneve
+    user: cronos
+
+services:
+  - type: web
+    name: cronos-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: chmod +x build.sh && ./build.sh
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cronos-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://cronosgeverne.web.app,https://cronosgeverne.firebaseapp.com"
+      - key: FIREBASE_PROJECT_ID
+        value: "cronosgeverne"
+      - key: FRONTEND_URL
+        value: "https://cronosgeverne.web.app"
+      - key: PYTHON_VERSION
+        value: "3.12.3"

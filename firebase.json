@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "cronos-geneve-vitrina",
+    "site": "cronosgeverne",
     "public": "frontend/dist",
     "ignore": [
       "firebase.json",
