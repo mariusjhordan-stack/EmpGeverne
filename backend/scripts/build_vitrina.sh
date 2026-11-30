@@ -2,7 +2,7 @@
 # Construye la "vitrina" estática para Firebase Hosting en frontend/dist.
 # Necesita la base de datos encendida (Docker: cronos-postgres-alt en el puerto 5433).
 #   zsh backend/scripts/build_vitrina.sh
-#   npx firebase-tools deploy --only hosting
+#   npx firebase-tools deploy --only hosting --config firebase.vitrina.json --project cronos-geneve-relojes
 set -e
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 

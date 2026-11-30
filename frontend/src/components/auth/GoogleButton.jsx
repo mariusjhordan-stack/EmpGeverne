@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { VITRINA, VITRINA_NOTICE } from '../../services/mode';
 
-/** Sin la configuración de Firebase (VITE_FIREBASE_API_KEY) el botón no aparece; en la vitrina muestra el aviso. */
-export const GOOGLE_READY = VITRINA || Boolean(import.meta.env.VITE_FIREBASE_API_KEY);
+/** Sin la configuración de Firebase (VITE_FIREBASE_API_KEY) el botón no aparece. */
+const GOOGLE_READY = Boolean(import.meta.env.VITE_FIREBASE_API_KEY);
 
 // Errores de Firebase que se explican al cliente; cerrar la ventana de Google no es un error.
 const QUIET = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'];
@@ -27,7 +26,7 @@ function GoogleLogo() {
 }
 
 /**
- * "Continuar con Google": abre la ventana de Google, el backend verifica el token y entrega la sesión.
+ * "Continuar con Google": abre la ventana de Google y la API entrega la sesión.
  * onDone se llama al entrar; onError recibe el texto que se muestra en el formulario.
  */
 export default function GoogleButton({ onDone, onError, disabled = false }) {
@@ -37,13 +36,12 @@ export default function GoogleButton({ onDone, onError, disabled = false }) {
 
   // Firebase se carga al mostrar el botón (no con la página), así la ventana se abre al instante al hacer clic.
   useEffect(() => {
-    if (VITRINA || !GOOGLE_READY) return;
+    if (!GOOGLE_READY) return;
     import('../../services/google').then((module) => { google.current = module; module.prepareGoogle(); }).catch(() => {});
   }, []);
 
   const signIn = async () => {
     onError?.(null);
-    if (VITRINA) { onError?.(VITRINA_NOTICE); return; }
     setBusy(true);
     try {
       const module = google.current ?? await import('../../services/google');

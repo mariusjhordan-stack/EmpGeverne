@@ -12,6 +12,7 @@ import FloatingInput from '../../components/common/FloatingInput';
 import Button from '../../components/common/Button';
 import OrderPieces from '../../components/checkout/OrderPieces';
 import ReceiptNotice from '../../components/checkout/ReceiptNotice';
+import { VITRINA } from '../../services/mode';
 
 const stripePromise = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
   ? loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY)
@@ -23,7 +24,7 @@ export default function CheckoutPage() {
   const [selectedAddress, setSelectedAddress] = useState('');
   const [newAddress, setNewAddress] = useState({ street: '', city: '', state: '', postal_code: '', country: 'Perú' });
   const [useNew, setUseNew] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState('stripe_card');
+  const [paymentMethod, setPaymentMethod] = useState(VITRINA ? 'demo_card' : 'stripe_card');
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState(null);
@@ -205,9 +206,9 @@ export default function CheckoutPage() {
             {step === 2 && <Reveal className="card">
               <p className="eyebrow eyebrow--accent mb-3">Paso 02</p>
               <h2 className="card-title mb-6">Método de pago</h2>
-              <div className="alert mb-6">Entorno de pruebas — use una tarjeta de prueba de Stripe. No se procesará una transacción real.</div>
+              <div className="alert mb-6">{VITRINA ? 'Vitrina de demostración — no se procesa ningún pago real.' : 'Entorno de pruebas — use una tarjeta de prueba de Stripe. No se procesará una transacción real.'}</div>
               <div className="grid gap-3 mb-6">
-                {[['stripe_card', 'Tarjeta (Stripe, modo prueba)'], ['demo_card', 'Tarjeta de demostración']].map(([v, label]) => <label key={v} className="card card--hover flex items-center gap-3 cursor-pointer" style={paymentMethod === v ? { borderColor: 'var(--champagne)' } : undefined}>
+                {(VITRINA ? [['demo_card', 'Tarjeta de demostración']] : [['stripe_card', 'Tarjeta (Stripe, modo prueba)'], ['demo_card', 'Tarjeta de demostración']]).map(([v, label]) => <label key={v} className="card card--hover flex items-center gap-3 cursor-pointer" style={paymentMethod === v ? { borderColor: 'var(--champagne)' } : undefined}>
                   <input type="radio" name="payment" value={v} checked={paymentMethod === v} onChange={() => setPaymentMethod(v)} />
                   <span>{label}</span>
                 </label>)}

@@ -9,6 +9,8 @@ Genera:
     watches.json                                  -> todos los relojes (formato de lista) + campos
                                                      internos "_..." para filtrar y ordenar en el navegador
     watches/<slug>.json                           -> ficha de cada reloj
+    db.json                                       -> catálogo completo (formato del panel admin): la vitrina
+                                                     lo copia al navegador para cuentas, carrito, pedidos y admin
 Las URLs de imágenes quedan relativas (/media/...), para servirlas desde el mismo sitio.
 """
 import json
@@ -30,7 +32,7 @@ from django.test import RequestFactory  # noqa: E402
 
 from catalog.models import Brand, Collection, Watch  # noqa: E402
 from catalog.serializers import (  # noqa: E402
-    BrandSerializer, CollectionSerializer, WatchDetailSerializer, WatchListSerializer,
+    BrandSerializer, CollectionSerializer, WatchAdminSerializer, WatchDetailSerializer, WatchListSerializer,
 )
 
 HOST = 'localhost:65000'  # host permitido con un puerto que nadie usa: fácil de quitar después
@@ -76,6 +78,16 @@ def main(out):
         rows.append(row)
         write(out / 'watches' / f'{w.slug}.json', WatchDetailSerializer(w, context=ctx).data)
     write(out / 'watches.json', rows)
+
+    everything = Watch.objects.select_related('brand').prefetch_related('images').order_by('-created_at')
+    write(out / 'db.json', {
+        'version': max([w.updated_at for w in everything], default=None).isoformat() if everything else '0',
+        'brands': BrandSerializer(Brand.objects.annotate(watch_count=Count('watches')).order_by('name'),
+                                  many=True, context=ctx).data,
+        'collections': CollectionSerializer(Collection.objects.annotate(watch_count=Count('watches')).order_by('name'),
+                                            many=True, context=ctx).data,
+        'watches': WatchAdminSerializer(everything, many=True, context=ctx).data,
+    })
     print(f'Exportado: {len(rows)} relojes, {brands.count()} marcas, {collections.count()} colecciones -> {out}')
 
 

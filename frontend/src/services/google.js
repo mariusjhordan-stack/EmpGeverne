@@ -1,13 +1,13 @@
 // Ingreso con Google por Firebase Authentication (mismo proyecto que la versión Java).
-// Solo se usa para obtener el token de identidad de Google; la sesión de la tienda la da el backend
-// (/api/auth/google/) y Firebase no guarda nada en el navegador (persistencia en memoria).
+// Solo se usa para obtener el token de identidad de Google; la sesión de la tienda la da la API
+// (/api/auth/google/), local en la vitrina. Firebase mantiene su sesión en memoria.
 import { initializeApp } from 'firebase/app';
 import { browserPopupRedirectResolver, GoogleAuthProvider, inMemoryPersistence, initializeAuth, signInWithPopup, signOut } from 'firebase/auth';
 
 const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID || 'cronos-geneve-relojes';
 // En el propio hosting de Firebase, la ventana de Google se abre desde el mismo dominio (los celulares bloquean
 // el almacenamiento de terceros); en local y en otros dominios se usa el dominio de autenticación del proyecto.
-const onHosting = [`${projectId}.web.app`, `${projectId}.firebaseapp.com`].includes(window.location.hostname);
+const onHosting = window.location.hostname.endsWith('.web.app') || window.location.hostname.endsWith('.firebaseapp.com');
 
 let auth;
 /** Prepara Firebase antes del clic, para que la ventana de Google se abra enseguida y el navegador no la bloquee. */

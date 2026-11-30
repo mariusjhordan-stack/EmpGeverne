@@ -47,7 +47,7 @@ export default function AuthShell({ kicker, quote, children }) {
       </aside>
       <section className="auth__panel">
         <div className="auth__form">
-          {VITRINA && <p className="alert mb-8" role="note">{VITRINA_NOTICE}</p>}
+          {VITRINA && <p className="body-sm text-mute mb-8" role="note">{VITRINA_NOTICE}</p>}
           {children}
         </div>
         <p className="auth__foot">Acceso privado · Cronos Genève · MCMLXXXVII</p>

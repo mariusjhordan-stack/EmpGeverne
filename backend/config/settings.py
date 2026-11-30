@@ -97,6 +97,8 @@ STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 if __import__('importlib').util.find_spec('whitenoise'):
     STORAGES = {
+        # sin 'default' Django no encuentra dónde guardar ni cómo dar la URL de las fotos (media/)
+        'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
         'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
     }
 
