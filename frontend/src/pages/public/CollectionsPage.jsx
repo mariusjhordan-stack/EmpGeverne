@@ -10,6 +10,17 @@ import wristImage from '../../assets/editorial/hero-lifestyle.jpg';
 
 const collectionImages = [interiorImage, movementImage, wristImage];
 
+/**
+ * Bloques de 3 (una grande y dos apiladas). Lo que sobra no deja huecos:
+ * si queda una sola colección ocupa todo el ancho; si quedan dos, van mitad y mitad.
+ */
+function tileClass(index, total) {
+  const remaining = total - Math.floor(index / 3) * 3;
+  if (remaining >= 3) return index % 3 === 0 ? 'span-6 lg-span-7 tile--tall' : 'span-3 lg-span-5';
+  if (remaining === 2) return 'span-3 lg-span-6';
+  return 'span-6 lg-span-12';
+}
+
 export default function CollectionsPage() {
   const [collections, setCollections] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,7 +38,7 @@ export default function CollectionsPage() {
       <section className="container section section--tight">
         {loading ? <LoadingSpinner text="Cargando colecciones..." /> : collections.length === 0 ? <Reveal className="empty-state"><h2 className="display-sm">Próximamente, nuevas <em>colecciones</em></h2></Reveal> :
           <div className="bento">
-            {collections.map((collection, index) => <Reveal key={collection.id} delay={Math.min(index, 6) * 70} className={index % 3 === 0 ? 'span-6 lg-span-7 tile--tall' : 'span-3 lg-span-5'}>
+            {collections.map((collection, index) => <Reveal key={collection.id} delay={Math.min(index, 6) * 70} className={tileClass(index, collections.length)}>
               <Link to={`/catalogo?collection=${collection.id}`} className="tile h-full min-h-[280px]">
                 <img className="tile__img" src={collectionImages[index % collectionImages.length]} alt="" aria-hidden="true" loading="lazy" />
                 <span className="tile__shade" aria-hidden="true" />

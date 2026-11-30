@@ -123,6 +123,7 @@ class WatchDetailSerializer(serializers.ModelSerializer):
 class WatchAdminSerializer(serializers.ModelSerializer):
     brand_name = serializers.CharField(source='brand.name', read_only=True)
     images = WatchImageSerializer(many=True, read_only=True)
+    primary_image = serializers.SerializerMethodField()
 
     class Meta:
         model = Watch
@@ -131,8 +132,17 @@ class WatchAdminSerializer(serializers.ModelSerializer):
             'collection', 'description', 'price', 'stock', 'movement',
             'case_material', 'case_diameter', 'water_resistance',
             'crystal', 'strap_material', 'dial_color', 'warranty',
-            'is_active', 'is_featured', 'images', 'created_at', 'updated_at',
+            'is_active', 'is_featured', 'images', 'primary_image', 'created_at', 'updated_at',
         ]
+
+    def get_primary_image(self, obj):
+        # Miniatura del panel: usa las imágenes ya precargadas (sin consultas extra por reloj).
+        images = sorted(obj.images.all(), key=lambda i: (not i.is_primary, i.order, i.pk))
+        if not images or not images[0].image:
+            return None
+        request = self.context.get('request')
+        url = images[0].image.url
+        return request.build_absolute_uri(url) if request else url
 
 
 class FavoriteSerializer(serializers.ModelSerializer):

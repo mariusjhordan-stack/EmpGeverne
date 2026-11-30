@@ -142,7 +142,7 @@ export default function DashboardPage() {
           <p className="eyebrow eyebrow--accent mb-2">Ventas</p>
           <h3 className="card-title mb-5">Más vendidos</h3>
           {stats.top_watches?.length ? (
-            <ol className="grid gap-4">
+            <ol className="grid grid-cols-1 gap-4">
               {stats.top_watches.map((w, i) => (
                 <li key={w.id ?? w.name} className="flex items-center gap-3">
                   <span className="admin-rank">{String(i + 1).padStart(2, '0')}</span>
@@ -159,7 +159,7 @@ export default function DashboardPage() {
           <p className="eyebrow eyebrow--accent mb-2">Inventario</p>
           <h3 className="card-title mb-5">Stock bajo</h3>
           {stats.low_stock?.length ? (
-            <ul className="grid gap-4">
+            <ul className="grid grid-cols-1 gap-4">
               {stats.low_stock.map((w) => (
                 <li key={w.id} className="flex items-center gap-3">
                   <span className="admin-thumb">{w.image && <img src={w.image} alt="" />}</span>

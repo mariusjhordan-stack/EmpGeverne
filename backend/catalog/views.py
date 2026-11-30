@@ -78,13 +78,15 @@ class FavoriteViewSet(viewsets.ModelViewSet):
 class AdminBrandViewSet(viewsets.ModelViewSet):
     serializer_class = BrandSerializer
     permission_classes = [IsAdminUser]
-    queryset = Brand.objects.annotate(watch_count=Count('watches'))
+    pagination_class = None  # lista corta: el panel y el selector de marca la necesitan completa
+    queryset = Brand.objects.annotate(watch_count=Count('watches')).order_by('name')
 
 
 class AdminCollectionViewSet(viewsets.ModelViewSet):
     serializer_class = CollectionSerializer
     permission_classes = [IsAdminUser]
-    queryset = Collection.objects.annotate(watch_count=Count('watches'))
+    pagination_class = None  # lista corta: el panel y el selector de colección la necesitan completa
+    queryset = Collection.objects.annotate(watch_count=Count('watches')).order_by('name')
 
 
 class AdminWatchViewSet(viewsets.ModelViewSet):
